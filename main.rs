@@ -4,6 +4,7 @@ mod kyu6;
 use kyu7::k7_sum_digits::sum_digits;
 use kyu7::k7_is_triangle::is_triangle;
 use kyu7::k7_xos::xos;
+use kyu7::k7_maskify::maskify;
 
 use kyu6::k6_romantointeger::roman_to_integer;
 use crate::kyu6::k6_romantointeger::NumeralValues;
@@ -34,7 +35,7 @@ pub fn main() {
     let x0 = xos(s);
     assert_eq!(x0, true, "Failed to check that {s} has the same amount of x and o");
 
-    // 6 kyu - romans to integer
+    // 6 kyu: romans to integer
     let mut s = "XIX";  // 19
     let table = NumeralValues::new();
     let conversion = roman_to_integer(s,&table);
@@ -43,4 +44,9 @@ pub fn main() {
     s = "XCV";  // 95
     let conversion = roman_to_integer(s,&table);
     assert_eq!(conversion, 95, "Failed to convert {s} to integer 95 (actual: {conversion})");
+
+    // 7 kyu: maskify
+    assert_eq!(maskify("4556364607935616"), "############5616");
+    assert_eq!(maskify("1"), "1");
+    assert_eq!(maskify("11111"), "#1111");
 }
