@@ -2,11 +2,6 @@
 use num::bigint::BigInt;
 
 fn fib_helper(n: i32) -> (BigInt, BigInt) {
-    if n<0 {
-    
-        return ((-1 as i32).pow((-n as u32)+1)*fib_helper(-n).0,BigInt::from(0));
-    }
-    
     if n == 0 {
         return (BigInt::from(0), BigInt::from(1));
     }else if n == 1 {
@@ -25,6 +20,9 @@ fn fib_helper(n: i32) -> (BigInt, BigInt) {
 }
 
 pub fn fib(n: i32) -> BigInt {
+    if n<0 {    
+        return (-1 as i32).pow((-n as u32)+1)*fib_helper(-n).0;
+    }
     fib_helper(n).0
 }
 
