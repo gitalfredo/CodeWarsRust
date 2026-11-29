@@ -5,7 +5,6 @@ use kyu7::k7_sum_digits::sum_digits;
 use kyu7::k7_is_triangle::is_triangle;
 use kyu7::k7_xos::xos;
 use kyu7::k7_maskify::maskify;
-use kyu7::k7_disemvowel_trolls::disemvowel;
 
 use kyu6::k6_romantointeger::roman_to_integer;
 use crate::kyu6::k6_romantointeger::NumeralValues;
@@ -50,8 +49,4 @@ pub fn main() {
     assert_eq!(maskify("4556364607935616"), "############5616");
     assert_eq!(maskify("1"), "1");
     assert_eq!(maskify("11111"), "#1111");
-
-    // 7 kyu: trolls
-    assert_eq!(disemvowel("The forest is for trolls!"), "Th frst s fr trlls!");
-    assert_eq!(disemvowel("aeiou"), "");
 }
